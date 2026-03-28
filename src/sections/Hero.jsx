@@ -27,7 +27,7 @@ const Hero = () => {
           <div className="flex flex-col gap-7">
             <div className="hero-text">
               <h1>
-                Shaping
+                Building
                 <span className="slide">
                   <span className="wrapper">
                     {words.map((word, index) => (
@@ -37,7 +37,7 @@ const Hero = () => {
                       >
                         <img
                           src={word.imgPath}
-                          alt="person"
+                          alt={word.text}
                           className="xl:size-12 md:size-10 size-7 md:p-2 p-1 rounded-full bg-white-50"
                         />
                         <span>{word.text}</span>
@@ -46,13 +46,14 @@ const Hero = () => {
                   </span>
                 </span>
               </h1>
-              <h1>into Real Projects</h1>
-              <h1>that Deliver Results</h1>
+              <h1>from Circuits</h1>
+              <h1>to Code</h1>
             </div>
 
             <p className="text-white-50 md:text-xl relative z-10 pointer-events-none">
-              Hi, I’m Adrian, a developer based in Croatia with a passion for
-              code.
+              Hi, I'm <span className="text-white font-semibold">Pratyush Deoghare</span> — an
+              Engineering student at NIT Silchar with a passion for AI/ML,
+              full-stack development and solving problems.
             </p>
 
             <Button
@@ -63,7 +64,7 @@ const Hero = () => {
           </div>
         </header>
 
-        {/* RIGHT: 3D Model or Visual */}
+        {/* RIGHT: 3D Model */}
         <figure>
           <div className="hero-3d-layout">
             <HeroExperience />

@@ -8,6 +8,8 @@ import ShowcaseSection from "./sections/ShowcaseSection";
 import LogoShowcase from "./sections/LogoShowcase";
 import FeatureCards from "./sections/FeatureCards";
 import Navbar from "./components/NavBar";
+import Certifications from "./sections/Certifications";
+import Resume from "./sections/Resume";
 
 const App = () => (
   <>
@@ -18,7 +20,9 @@ const App = () => (
     <FeatureCards />
     <Experience />
     <TechStack />
+    <Certifications />
     <Testimonials />
+    <Resume />
     <Contact />
     <Footer />
   </>
