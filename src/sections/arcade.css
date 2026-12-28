@@ -1,0 +1,152 @@
+.arcade {
+  width: 564px;
+  background: radial-gradient(ellipse at 80% 0%, #2c193e, transparent 60%), #131221;
+}
+.arcade .modal-inner {
+  padding: 22px 28px 29px;
+}
+.arcade-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font:
+    44px/1 "Jersey 10",
+    monospace;
+  margin: 0 0 18px;
+}
+.arcade-title svg {
+  color: var(--pink);
+}
+.arcade .filters {
+  gap: 4px;
+}
+.arcade p {
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 16px 0 4px;
+}
+.game-score,
+.game-score button {
+  display: flex;
+  align-items: center;
+}
+.game-score {
+  height: 53px;
+  gap: 18px;
+  font: 14px var(--mono);
+  color: var(--mint);
+}
+.game-score button {
+  margin-left: auto;
+  gap: 7px;
+  font:
+    600 14px "DM Sans",
+    sans-serif;
+  color: var(--text);
+  min-height: 40px;
+}
+.game-score button:hover {
+  color: var(--pink);
+}
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.tile {
+  display: grid;
+  place-items: center;
+  background: #211f34;
+  border: 1px solid #383352;
+  height: clamp(59px, 11svh, 98px);
+  border-radius: 10px;
+  color: #ad91df;
+  font:
+    40px/1 "Jersey 10",
+    monospace;
+}
+.tile[data-shown="true"] {
+  background: #322444;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.tile[data-shown="true"] svg {
+  animation: flip 0.2s ease-out;
+}
+.tile[data-matched="true"] {
+  background: #151522;
+  border-color: #3e3d4e;
+  cursor: default;
+}
+.tile[data-shown="false"]:hover {
+  background: #30274a;
+  transform: translateY(-2px);
+}
+@keyframes flip {
+  from {
+    transform: rotateY(65deg) scale(0.7);
+    opacity: 0;
+  }
+}
+.safe {
+  color: var(--mint);
+}
+.danger {
+  color: #ff8198;
+}
+.playfield {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #3e3656;
+}
+.playfield canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  image-rendering: pixelated;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: #09091b6b;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+}
+.overlay .button {
+  height: 44px;
+}
+.overlay strong {
+  font:
+    clamp(30px, 6vw, 50px)/1 "Jersey 10",
+    monospace;
+}
+@media (max-width: 530px) {
+  .arcade .modal-inner {
+    padding: 18px 14px 20px;
+  }
+  .game-score {
+    font-size: 13px;
+    gap: 10px;
+  }
+  .memory-grid {
+    gap: 6px;
+  }
+  .tile {
+    height: clamp(56px, 16vw, 85px);
+  }
+  .tile svg {
+    width: 24px;
+  }
+  .game-score button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .arcade .filters button {
+    padding-inline: 9px;
+  }
+}

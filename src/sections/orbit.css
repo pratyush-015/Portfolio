@@ -1,0 +1,175 @@
+.orbit-field {
+  position: relative;
+  width: 100%;
+  display: block;
+  overflow: hidden;
+  border: 1px solid #4e396e;
+  background: #0c0921;
+  border-radius: 12px;
+  touch-action: manipulation;
+  user-select: none;
+}
+.orbit-field svg {
+  width: 100%;
+  max-height: min(46svh, max(190px, 94svh - 345px));
+  margin: auto;
+}
+.orbit-field:focus-visible {
+  outline-offset: 2px;
+}
+.orbit-score,
+.orbit-hearts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.orbit-hearts {
+  color: #ff719c;
+  gap: 4px;
+}
+.orbit-game small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+.orbit-action {
+  width: 100%;
+  margin-top: 16px;
+  height: 46px;
+  touch-action: manipulation;
+}
+.orbit-message,
+.orbit-feedback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  gap: 7px;
+  background: #09061acf;
+  color: #dedcee;
+  font: 14px var(--mono);
+}
+.orbit-message strong {
+  font:
+    clamp(36px, 7vw, 48px)/1 "Jersey 10",
+    monospace;
+  color: white;
+}
+.orbit-feedback {
+  background: none;
+  font:
+    38px "Jersey 10",
+    monospace;
+  color: #91ffe4;
+  text-shadow:
+    0 2px 4px #050512,
+    0 0 8px #15062f;
+  animation: point 0.65s ease-out both;
+  opacity: 0;
+}
+.orbit-feedback[data-bad="true"] {
+  color: #ffdfc4;
+}
+.orbit-stars {
+  animation: orbit-star 2.8s ease-in-out alternate infinite;
+}
+@keyframes point {
+  from {
+    transform: translateY(4px) scale(0.84);
+    opacity: 1;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-25px);
+    opacity: 0;
+  }
+}
+@keyframes orbit-star {
+  to {
+    opacity: 0.38;
+  }
+}
+.arcade .filters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.arcade .filters button {
+  padding-inline: 4px;
+}
+@media (max-width: 450px) {
+  .arcade .filters {
+    gap: 0;
+  }
+  .arcade .filters button {
+    font-size: clamp(12px, 3.45vw, 14px);
+    padding-inline: 0;
+    white-space: nowrap;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .arcade:has(.orbit-game) {
+    width: 94vw;
+  }
+  .arcade:has(.orbit-game) .modal-inner {
+    padding: 14px 22px;
+  }
+  .arcade:has(.orbit-game) .arcade-title {
+    margin-bottom: 10px;
+    font-size: 32px;
+  }
+  .arcade:has(.orbit-game) .filters {
+    width: 48%;
+  }
+  .orbit-game p {
+    width: 48%;
+    font-size: 14px;
+  }
+  .orbit-game .game-score {
+    width: 48%;
+  }
+  .orbit-field {
+    position: absolute;
+    right: 15px;
+    top: 55px;
+    width: 46%;
+    bottom: 15px;
+  }
+  .orbit-field svg {
+    height: 100%;
+    max-height: none;
+  }
+  .orbit-action {
+    width: 48%;
+    margin: 0;
+  }
+}
+
+.satellite {
+  animation: circle-sun 14s linear infinite;
+}
+@keyframes circle-sun {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.orbit-field:is([data-mode="paused"], [data-mode="lost"], [data-mode="won"]) :is(.satellite, .orbit-stars) {
+  animation-play-state: paused;
+}
+@media (min-width: 531px) and (max-height: 740px) {
+  .arcade:has(.orbit-game) .modal-inner {
+    padding-block: 14px 18px;
+  }
+  .arcade:has(.orbit-game) .arcade-title {
+    margin-bottom: 10px;
+  }
+  .orbit-game p {
+    margin-top: 10px;
+  }
+  .orbit-action {
+    margin-top: 10px;
+  }
+}

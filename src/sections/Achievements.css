@@ -1,0 +1,159 @@
+.achievements li {
+  --award: #ff76ad;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform 0.28s ease,
+    border-color 0.28s,
+    box-shadow 0.28s;
+}
+.achievements li:nth-child(4n + 2) {
+  --award: var(--purple);
+}
+.achievements li:nth-child(4n + 3) {
+  --award: var(--mint);
+}
+.achievements li:nth-child(4n + 4) {
+  --award: #ffcb73;
+}
+.achievements li::before,
+.achievements li::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.32s;
+}
+.achievements li::before {
+  background: radial-gradient(
+    ellipse 85% 90% at 5% 0%,
+    color-mix(in srgb, var(--award) 17%, transparent),
+    transparent
+  );
+}
+.achievements li::after {
+  background: linear-gradient(105deg, transparent 38%, #fff1 50%, transparent 62%);
+  transform: translateX(-100%);
+}
+.achievement-top span {
+  transition: color 0.25s;
+}
+.achievement-emblem {
+  display: grid;
+  position: relative;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  color: var(--award);
+}
+.achievement-emblem svg {
+  color: inherit;
+}
+.achievement-emblem::after,
+.achievement-emblem::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  left: 25px;
+  top: -4px;
+  width: 9px;
+  height: 9px;
+  opacity: 0;
+  background: currentColor;
+  clip-path: polygon(
+    36% 0,
+    64% 0,
+    64% 36%,
+    100% 36%,
+    100% 64%,
+    64% 64%,
+    64% 100%,
+    36% 100%,
+    36% 64%,
+    0 64%,
+    0 36%,
+    36% 36%
+  );
+}
+.achievement-emblem::after {
+  left: -8px;
+  top: 13px;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+}
+.achievements li:is(:hover, :active) {
+  border-color: color-mix(in srgb, var(--award) 68%, var(--line));
+  box-shadow: 0 12px 30px -19px color-mix(in srgb, var(--award) 45%, transparent);
+}
+.achievements li:is(:hover, :active)::before {
+  opacity: 1;
+}
+.achievements li:is(:hover, :active) .achievement-top span {
+  color: var(--award);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .achievements li:hover {
+      transform: translateY(-4px);
+    }
+  }
+  .achievements li:is(:hover, :active)::after {
+    animation: award-glint 0.78s ease-out;
+  }
+  .achievements li:is(:hover, :active) .achievement-emblem svg {
+    animation: award-pop 0.55s cubic-bezier(0.18, 0.74, 0.3, 1.24) both;
+  }
+  .achievements li:is(:hover, :active) .achievement-emblem::before,
+  .achievements li:is(:hover, :active) .achievement-emblem::after {
+    animation: award-spark 0.86s 0.08s ease-out both;
+  }
+  .achievements li:is(:hover, :active) .achievement-emblem::after {
+    animation-delay: 0.22s;
+  }
+}
+@keyframes award-glint {
+  0% {
+    transform: translateX(-70%);
+    opacity: 0;
+  }
+  25%,
+  70% {
+    opacity: 0.68;
+  }
+  100% {
+    transform: translateX(75%);
+    opacity: 0;
+  }
+}
+@keyframes award-pop {
+  0% {
+    transform: none;
+  }
+  44% {
+    transform: translateY(-4px) rotate(-12deg) scale(1.2);
+  }
+  75% {
+    transform: rotate(6deg) scale(1.04);
+  }
+  100% {
+    transform: scale(1.1);
+  }
+}
+@keyframes award-spark {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.2);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.4);
+  }
+}

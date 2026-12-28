@@ -1,53 +1,89 @@
-import { useState, useEffect } from "react";
-import { navLinks } from "../constants";
+import { useState, useEffect, useRef } from "react";
+import { Mail, Menu, X } from "lucide-react";
 
-const NavBar = () => {
-  const [scrolled, setScrolled] = useState(false);
+import { asset } from "../media";
+
+const links = ["Work", "Skills", "Certifications", "Achievements", "Résumé"];
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+  const toggle = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const sections = document.querySelectorAll("main > section");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        }
+      },
+      { rootMargin: "-14% 0px -65% 0px" },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const escape = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.current.focus();
+      }
+    };
+    const outside = (event) => {
+      if (!event.target.closest(".navbar")) setOpen(false);
+    };
+    document.addEventListener("keydown", escape);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      document.removeEventListener("keydown", escape);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
+  }, [open]);
+
   return (
-    <header className={`navbar ${scrolled ? "scrolled" : "not-scrolled"}`}>
-      <div className="inner">
-        <a href="#hero" className="logo">
-          Pratyush
+    <header className="navbar">
+      <div
+        className="wrap nav-inner"
+        onClick={(e) => {
+          if (e.target.closest("a")) setOpen(false);
+        }}
+      >
+        <a className="brand" href="#hero" aria-label="Pratyush Deoghare, back to top">
+          <img src={asset("/pixel.svg")} width="36" height="34" alt="" />
+          <span>
+            Pratyush<span className="accent">_</span>
+          </span>
         </a>
-
-        <nav className="desktop">
-          <ul>
-            {navLinks.map(({ link, name }) => (
-              <li key={name} className="group">
-                <a href={link}>
-                  <span>{name}</span>
-                  <span className="underline" />
-                </a>
-              </li>
-            ))}
-          </ul>
+        <button
+          ref={toggle}
+          className="nav-toggle"
+          type="button"
+          aria-controls="site-links"
+          aria-expanded={open}
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav id="site-links" className={open ? "open" : ""} aria-label="Main">
+          {links.map((name) => {
+            const id = name === "Résumé" ? "resume" : name.toLowerCase();
+            return (
+              <a key={id} href={"#" + id} aria-current={active === id ? "location" : undefined}>
+                {name}
+              </a>
+            );
+          })}
         </nav>
-
-        {/* Both buttons grouped tightly on the right */}
-        <div className="flex items-center gap-2">
-          <a href="#resume" className="contact-btn group">
-            <div className="inner">
-              <span>Résumé</span>
-            </div>
-          </a>
-          <a href="#contact" className="contact-btn group">
-            <div className="inner">
-              <span>Contact me</span>
-            </div>
-          </a>
-        </div>
+        <a href="#contact" className="contact-link">
+          <Mail size={16} /> Contact me
+        </a>
       </div>
     </header>
   );
-};
-
-export default NavBar;
+}

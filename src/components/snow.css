@@ -1,0 +1,72 @@
+/* Above the studio artwork, below the text, navigation and project media. */
+.flurry {
+  position: fixed;
+  pointer-events: none;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  contain: strict;
+  user-select: none;
+  transition: opacity 0.4s;
+}
+.flurry i {
+  position: absolute;
+  top: -20px;
+  aspect-ratio: 1;
+  background: white;
+  --snow-motion:
+    crystal-drift var(--time) var(--offset) linear infinite,
+    wind calc(var(--time) * 0.24) var(--offset) ease-in-out infinite alternate;
+  animation: var(--snow-motion);
+}
+.flurry .speck {
+  border-radius: 100%;
+  box-shadow: 0 0 5px #eef9ff88;
+}
+.flurry .sparkle {
+  clip-path: polygon(50% 0, 61% 36%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 36%);
+}
+.flurry .crystal {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='white' stroke-width='1.8' fill='none' stroke-linecap='round'%3E%3Cpath id='a' d='M12 1v22M9 4l3 3 3-3M9 20l3-3 3 3'/%3E%3Cuse href='%23a' transform='rotate(60 12 12)'/%3E%3Cuse href='%23a' transform='rotate(-60 12 12)'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+@keyframes crystal-drift {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(var(--drift), calc(100vh + 40px), 0) rotate(var(--spin));
+  }
+}
+@keyframes wind {
+  from {
+    translate: calc(var(--drift) * -0.4) 0;
+  }
+  to {
+    translate: calc(var(--drift) * 0.45) 0;
+  }
+}
+@media (max-width: 700px) {
+  .flurry {
+    mask-image: linear-gradient(#fff 5%, #ffffff9c 18% 46%, #fff 64%);
+  }
+}
+body:has(.intro.offscreen) .flurry {
+  opacity: 0.36;
+}
+@media (max-width: 1120px) {
+  .flurry i:nth-child(n + 65) {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .flurry i:nth-child(n + 39) {
+    display: none;
+  }
+}
+/* Keep the crystals in the scene for visitors who request less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .flurry i {
+    top: var(--rest);
+  }
+}

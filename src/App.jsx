@@ -1,31 +1,28 @@
-import Testimonials from "./sections/Testimonials";
-import Footer from "./sections/Footer";
-import Contact from "./sections/Contact";
-import TechStack from "./sections/TechStack";
-import Experience from "./sections/Experience";
-import Hero from "./sections/Hero";
-import ShowcaseSection from "./sections/ShowcaseSection";
-import LogoShowcase from "./sections/LogoShowcase";
-import FeatureCards from "./sections/FeatureCards";
+import Snow from "./components/Snow";
 import Navbar from "./components/NavBar";
-import Certifications from "./sections/Certifications";
-import Resume from "./sections/Resume";
+import Hero from "./sections/Hero";
+import Work from "./sections/Work";
+import { Skills, Certifications, Achievements, Resume } from "./sections/Profile";
+import Contact, { Footer } from "./sections/Contact";
 
-const App = () => (
-  <>
-    <Navbar />
-    <Hero />
-    <ShowcaseSection />
-    <LogoShowcase />
-    <FeatureCards />
-    <Experience />
-    <TechStack />
-    <Certifications />
-    <Testimonials />
-    <Resume />
-    <Contact />
-    <Footer />
-  </>
-);
-
-export default App;
+export default function App() {
+  return (
+    <>
+      <a className="skip" href="#work">
+        Skip to work
+      </a>
+      <Navbar />
+      <Snow />
+      <main>
+        <Hero />
+        <Work />
+        <Skills />
+        <Certifications />
+        <Achievements />
+        <Resume />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
+}
